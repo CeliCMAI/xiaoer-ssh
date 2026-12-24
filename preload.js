@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 contextBridge.exposeInMainWorld('xiaoer', {
   info: () => ipcRenderer.invoke('app:info'),
+  setTheme: (t) => ipcRenderer.invoke('theme:set', t),
   listSessions: () => ipcRenderer.invoke('sessions:list'),
   saveSession: (s) => ipcRenderer.invoke('sessions:save', s),
   deleteSession: (id) => ipcRenderer.invoke('sessions:delete', id),

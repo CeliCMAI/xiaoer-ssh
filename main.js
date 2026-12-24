@@ -358,3 +358,5 @@ ipcMain.on('term:close', (_e, id) => { try { terms.get(id)?.close(); } catch {} 
 ipcMain.on('clipboard:write', (_e, t) => clipboard.writeText(t));
 ipcMain.handle('clipboard:read', () => clipboard.readText());
 ipcMain.handle('app:info', () => ({ name: APP_NAME, version: app.getVersion(), watermark: WATERMARK }));
+// Light / dark choice from the toolbar: also sets the native window colors (title bar, menus)
+ipcMain.handle('theme:set', (_e, t) => { nativeTheme.themeSource = t === 'dark' ? 'dark' : 'light'; });

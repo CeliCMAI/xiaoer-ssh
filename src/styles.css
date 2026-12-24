@@ -1,6 +1,6 @@
 /* XiaoEr SSH ACCESS 2.0 - Liquid Glass theme. Light and dark only: follows the system setting. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --gold: #96600a; --gold2: #c4850f;
   --text: #1d1d1f; --muted: #5a5a60;
   --glass: rgba(255,255,255,.22);
@@ -16,8 +16,8 @@
   --term-bg: #fbf8f1; --term-fg: #1d1d1f; --term-cursor: #b77a0c; --term-sel: #c98a1c44;
   --bg-art: url(../assets/bg-light.svg);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
+    color-scheme: dark;
     --gold: #f2c14e; --gold2: #ffe08a;
     --text: #f5f5f7; --muted: #a1a1a6;
     --glass: rgba(30,30,36,.50);
@@ -32,7 +32,6 @@
     --shadow: 0 14px 44px rgba(0,0,0,.50);
     --term-bg: #151419; --term-fg: #ececf1; --term-cursor: #f2c14e; --term-sel: #f2c14e55;
     --bg-art: url(../assets/bg-dark.svg);
-  }
 }
 
 * { box-sizing: border-box; }

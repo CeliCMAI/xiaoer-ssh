@@ -13,12 +13,23 @@ const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name
 const cleanErr = (e) => String(e && e.message || e).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
 const status = (t) => { $('#status-left').textContent = t; };
 
-// Light / dark only: the terminal colors follow the system setting and update live
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-const termTheme = () => systemDark.matches
+// Light / dark only. The toolbar button switches; the choice is saved and applies to the
+// terminals and the Windows title bar too.
+const THEME_KEY = 'xiaoer-theme';
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const termTheme = () => isDark()
   ? { background: '#151419', foreground: '#ececf1', cursor: '#f2c14e', selectionBackground: '#f2c14e55' }
   : { background: '#fbf8f1', foreground: '#1d1d1f', cursor: '#b77a0c', selectionBackground: '#c98a1c44' };
-systemDark.addEventListener('change', () => tabs.forEach((t) => { t.term.options.theme = termTheme(); }));
+function applyTheme(theme, save = true) {
+  document.documentElement.dataset.theme = theme;
+  if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch {} }
+  api.setTheme(theme);
+  const btn = $('#theme-toggle');
+  // Show the mode you will switch to
+  btn.innerHTML = `<span class="ic">${icon(isDark() ? 'sun' : 'moon')}</span>${isDark() ? 'Light' : 'Dark'}`;
+  btn.title = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
+  tabs.forEach((t) => { t.term.options.theme = termTheme(); });
+}
 document.body.classList.toggle('mac', /Mac/i.test(navigator.platform));
 
 // ---------------- tabs ----------------
@@ -385,6 +396,8 @@ $('#home-tab').addEventListener('click', () => activate('home'));
 $('#new-tab').addEventListener('click', openLocal);
 $('#add-session').addEventListener('click', () => openEditor(null));
 api.onMenu(run);
+$('#theme-toggle').addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark'));
+applyTheme(document.documentElement.dataset.theme, false);
 
 refreshSessions();
 api.info().then((i) => { $('#ver').textContent = 'v' + i.version; });
