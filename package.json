@@ -28,6 +28,7 @@
   "build": {
     "appId": "com.nekofly.xiaoer-ssh-access",
     "npmRebuild": false,
+    "publish": null,
     "productName": "XiaoEr SSH ACCESS",
     "copyright": "Power by NEKOFLY",
     "directories": { "output": "dist" },
