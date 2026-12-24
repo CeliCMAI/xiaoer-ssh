@@ -3,7 +3,10 @@
 
 A tabbed SSH client for Windows and macOS, built with Electron, xterm.js and ssh2.
 
-## What's new in 2.0.0
+## What's new in 2.1.0
+- **Light and dark switch**: a Light/Dark button in the toolbar. Your choice is saved and applies to the terminals and the Windows title bar.
+
+## 2.0.0
 - **Liquid Glass design**: translucent, blurred panels with light edges, floating toolbar and status bar, in the style of macOS 27.
 - **Golden Gate background**: the app sits on a Golden Gate Bridge scene (`assets/bg-light.svg` and `assets/bg-dark.svg`).
 - **Light and dark mode only**: the app follows your system setting. The terminal colors switch live with it.
@@ -96,8 +99,8 @@ The app window opens. Connect to a server, try SFTP, then close the window.
 npm run dist
 ```
 The output goes to the `dist\` folder:
-- `XiaoEr-SSH-ACCESS-Setup-2.0.0.exe`: the installer (creates Start Menu and desktop shortcuts)
-- `XiaoEr-SSH-ACCESS-Portable-2.0.0.exe`: a single exe that runs without installing
+- `XiaoEr-SSH-ACCESS-Setup-2.1.0.exe`: the installer (creates Start Menu and desktop shortcuts)
+- `XiaoEr-SSH-ACCESS-Portable-2.1.0.exe`: a single exe that runs without installing
 
 To build a new version later: change `"version"` in `package.json`, then run `npm run dist` again.
 
